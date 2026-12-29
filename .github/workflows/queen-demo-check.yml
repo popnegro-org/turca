@@ -5,6 +5,9 @@ on:
     branches:
       - feat/queen-disco-demo-checkout
       - feat/personal-brand-cro-candidate
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
