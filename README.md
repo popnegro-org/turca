@@ -7,7 +7,8 @@ Landing page institucional de Ana Laura “La Turca” Nicoletti, implementada c
 - Portada, historia y trayectoria.
 - Queen Disco: bloque de presentación, página editorial y demo de compra de entradas en `/queen-disco/comprar/`.
 - Prensa con enlaces a publicaciones originales.
-- Contacto y redes.
+- Contacto y redes con CTA desde portada y prensa.
+- Datos estructurados Schema.org `Person` y metadatos Open Graph/Twitter.
 
 ## Desarrollo local
 
@@ -22,6 +23,12 @@ Abrir `index.html` o servir el directorio con cualquier servidor estático. La p
 - Confirmar canales oficiales de contacto y redes vinculadas específicamente al local antes de añadirlos.
 - Definir dominio y alojamiento definitivos. No se modificó infraestructura ni producción.
 
+## Captación y límites de integración
+
+- La portada prioriza consultas y propuestas profesionales y dirige al canal público de Instagram actualmente presente en el sitio.
+- No se publicó un formulario HTML que simule un envío: falta definir y autorizar un receptor real, el responsable de los datos y la política de privacidad. No hay endpoint `/api/contact` implementado.
+- No se incorporaron datos comerciales, fechas de eventos, precios reales, pasarelas ni órdenes.
+
 ## Accesibilidad
 
-Incluye HTML semántico, enlace para saltar al contenido, navegación móvil con estado ARIA en la portada y respeto por la preferencia de movimiento reducido. La página Queen Disco incluye navegación de retorno, estructura semántica y contraste oscuro/claro.
+Incluye HTML semántico, enlace para saltar al contenido, navegación móvil con estado ARIA, cierre con Escape, foco visible y objetivos táctiles mínimos de 48 px. Respeta la preferencia de movimiento reducido. Los checks estáticos de landing y demo se ejecutan en GitHub Actions.
