@@ -73,7 +73,9 @@
         const key = button.dataset.add; const input = document.getElementById(catalog[key].qtyId);
         const quantity = Number(input.value);
         if (!Number.isInteger(quantity) || quantity < 1 || quantity > 8) { input.setCustomValidity("Elegí entre 1 y 8 entradas."); input.reportValidity(); return; }
-        input.setCustomValidity(""); const current = cart.get(key) || 0;\n        if (current + quantity > 8) { input.setCustomValidity("Máximo 8 entradas por categoría en esta demo."); input.reportValidity(); return; }\n        cart.set(key, current + quantity); render();
+        input.setCustomValidity(""); const current = cart.get(key) || 0;
+        if (current + quantity > 8) { input.setCustomValidity("Máximo 8 entradas por categoría en esta demo."); input.reportValidity(); return; }
+        cart.set(key, current + quantity); render();
       }));
       next.addEventListener("click", () => { checkout.hidden = false; checkout.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); document.getElementById("buyer-name").focus(); });
       document.getElementById("demo-form").addEventListener("submit", event => {
