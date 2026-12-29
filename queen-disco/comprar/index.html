@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171516">
+  <meta name="description" content="Demo de compra de entradas de Queen Disco. Simulación visual: no procesa pagos ni registra pedidos.">
+  <title>Entradas · Queen Disco | Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#171516;--panel:#24201f;--paper:#f4efe8;--muted:#b6a99f;--gold:#c59a72;--line:#ffffff20;--green:#9fc7a6;font-family:"DM Sans",Arial,sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);line-height:1.55}a{color:inherit}button,input{font:inherit}.skip{position:absolute;top:-5rem;left:1rem;background:white;color:#171516;padding:1rem;z-index:5}.skip:focus{top:1rem}
+    header{height:76px;padding:0 7vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{text-decoration:none;font-weight:700;letter-spacing:.18em;font-size:.85rem}.brand small{display:block;color:var(--muted);font-size:.55rem;letter-spacing:.15em;margin-top:4px}.back{font-size:.75rem;color:var(--muted);text-decoration:none}
+    main{max-width:1120px;margin:auto;padding:4rem 5vw 6rem}.eyebrow{color:var(--gold);font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}.intro{max-width:720px;margin-bottom:2.5rem}.intro h1{font:500 clamp(3.3rem,8vw,6rem)/.98 "Playfair Display",Georgia,serif;letter-spacing:-.055em;margin:.8rem 0}.intro p{color:#c8bdb5;max-width:600px}.demo-alert{border:1px solid #c59a7266;background:#322821;padding:1rem 1.2rem;margin:2rem 0 3rem;font-size:.82rem;color:#ead9c9}.demo-alert strong{color:var(--gold)}
+    .layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);gap:2rem;align-items:start}.tickets{display:grid;gap:1rem}.ticket,.summary,.checkout{background:var(--panel);border:1px solid var(--line);padding:1.5rem}.ticket{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center}.ticket h2{font-size:1rem;margin:0 0 .25rem}.ticket p{margin:0;color:var(--muted);font-size:.78rem}.price{font-weight:700;color:var(--gold);font-size:1.05rem;white-space:nowrap}.ticket-controls{display:flex;align-items:center;gap:.65rem}.qty{width:3rem;text-align:center;background:#171516;color:var(--paper);border:1px solid var(--line);padding:.55rem;border-radius:2px}.add,.primary{border:0;background:var(--gold);color:#201a18;font-weight:700;padding:.72rem 1rem;cursor:pointer}.add:hover,.primary:hover{background:#dfb894}.summary{position:sticky;top:1rem}.summary h2,.checkout h2{font:500 1.65rem "Playfair Display",Georgia,serif;margin:0 0 1rem}.empty{font-size:.8rem;color:var(--muted)}.cart-row{display:grid;grid-template-columns:1fr auto;gap:.5rem;padding:.75rem 0;border-bottom:1px solid var(--line);font-size:.8rem}.cart-row small{display:block;color:var(--muted)}.remove{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.72rem;padding:0}.total{display:flex;justify-content:space-between;font-weight:700;padding:1.2rem 0}.summary .primary{width:100%}.summary .primary:disabled{opacity:.45;cursor:not-allowed}.fine{font-size:.68rem;color:var(--muted);margin:.8rem 0 0}
+    .checkout{margin-top:2rem}.checkout[hidden]{display:none}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.field{display:grid;gap:.35rem}.field.full{grid-column:1/-1}.field label{font-size:.75rem;color:#d8cbc1}.field input{width:100%;background:#171516;border:1px solid var(--line);color:var(--paper);padding:.8rem}.field input:focus,.qty:focus{outline:2px solid var(--gold);outline-offset:2px}.checkout .primary{margin-top:1.2rem}.result{margin-top:1rem;padding:1rem;background:#1e3025;color:#d8f0dc;border:1px solid #557b60;font-size:.85rem}.result[hidden]{display:none}
+    footer{padding:1.5rem 7vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;color:var(--muted);font-size:.68rem}footer a{text-decoration:none}
+    @media(max-width:760px){header{padding:0 6vw}.layout{grid-template-columns:1fr}.summary{position:static;grid-row:1}.ticket{padding:1.1rem}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}main{padding:3rem 6vw 4rem}footer{padding:1.5rem 6vw;flex-wrap:wrap}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header><a class="brand" href="./">QUEEN DISCO<small>DEMO DE EXPERIENCIA DE COMPRA</small></a><a class="back" href="./">← Volver a Queen Disco</a></header>
+  <main id="contenido">
+    <section class="intro"><p class="eyebrow">Mendoza · Experiencia demostrativa</p><h1>Tu próxima<br><em>noche Queen.</em></h1><p>Explorá una simulación del recorrido de compra de entradas: selección, resumen del carrito y datos de comprador.</p></section>
+    <aside class="demo-alert" role="note"><strong>VERSIÓN DEMO CLIENTE.</strong> Evento, categorías y precios son ilustrativos y no representan una propuesta comercial vigente. No se realizan cobros, no se generan entradas y no se guardan ni envían datos. No ingreses información personal real.</aside>
+    <div class="layout">
+      <section aria-labelledby="tickets-title"><p class="eyebrow" id="tickets-title">01 / Elegí tus entradas</p><div class="tickets">
+        <article class="ticket"><div><h2>Entrada general · Demo</h2><p>Acceso general ilustrativo · Evento y fecha a confirmar</p></div><div class="ticket-controls"><span class="price">$ 12.000</span><input class="qty" id="qty-general" type="number" min="1" max="8" value="1" aria-label="Cantidad de entradas generales"><button class="add" type="button" data-add="general">Agregar</button></div></article>
+        <article class="ticket"><div><h2>Entrada preferencial · Demo</h2><p>Acceso preferencial ilustrativo · Sujeto a disponibilidad ficticia</p></div><div class="ticket-controls"><span class="price">$ 20.000</span><input class="qty" id="qty-preferencial" type="number" min="1" max="8" value="1" aria-label="Cantidad de entradas preferenciales"><button class="add" type="button" data-add="preferencial">Agregar</button></div></article>
+      </div></section>
+      <aside class="summary" aria-labelledby="summary-title"><p class="eyebrow">02 / Tu selección</p><h2 id="summary-title">Carrito</h2><div id="cart-items" aria-live="polite"><p class="empty">Todavía no agregaste entradas.</p></div><div class="total"><span>Total demo</span><output id="cart-total">$ 0</output></div><button class="primary" id="continue" type="button" disabled>Continuar</button><p class="fine">Montos ficticios expresados en pesos argentinos.</p></aside>
+    </div>
+    <section class="checkout" id="checkout" hidden aria-labelledby="checkout-title"><p class="eyebrow">03 / Datos de muestra</p><h2 id="checkout-title">Datos del comprador</h2><p class="fine">Usá exclusivamente datos ficticios para recorrer esta pantalla.</p><form id="demo-form" novalidate><div class="form-grid"><div class="field"><label for="buyer-name">Nombre de ejemplo</label><input id="buyer-name" name="name" autocomplete="off" required placeholder="Ej.: Alex Demo"></div><div class="field"><label for="buyer-email">Email de ejemplo</label><input id="buyer-email" name="email" type="email" autocomplete="off" required placeholder="demo@example.com"></div></div><button class="primary" type="submit">Simular confirmación</button></form><div class="result" id="demo-result" role="status" hidden></div></section>
+  </main>
+  <footer><a href="./">Queen Disco · Mendoza</a><span>Demo de interfaz · Sin operación comercial</span><a href="../">La Turca · Inicio ↗</a></footer>
+  <script>
+    (() => {
+      const catalog = {
+        general: { name: "Entrada general · Demo", price: 12000, qtyId: "qty-general" },
+        preferencial: { name: "Entrada preferencial · Demo", price: 20000, qtyId: "qty-preferencial" }
+      };
+      const cart = new Map();
+      const money = value => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(value);
+      const items = document.getElementById("cart-items");
+      const total = document.getElementById("cart-total");
+      const next = document.getElementById("continue");
+      const checkout = document.getElementById("checkout");
+      const result = document.getElementById("demo-result");
+      const render = () => {
+        items.replaceChildren();
+        let sum = 0;
+        if (!cart.size) {
+          const empty = document.createElement("p"); empty.className = "empty"; empty.textContent = "Todavía no agregaste entradas."; items.append(empty);
+        }
+        cart.forEach((quantity, key) => {
+          const product = catalog[key]; const subtotal = product.price * quantity; sum += subtotal;
+          const row = document.createElement("div"); row.className = "cart-row";
+          const info = document.createElement("div"); info.textContent = product.name;
+          const detail = document.createElement("small"); detail.textContent = quantity + " × " + money(product.price); info.append(detail);
+          const action = document.createElement("button"); action.className = "remove"; action.type = "button"; action.textContent = "Quitar"; action.setAttribute("aria-label", "Quitar " + product.name);
+          action.addEventListener("click", () => { cart.delete(key); render(); });
+          const amount = document.createElement("strong"); amount.textContent = money(subtotal);
+          const side = document.createElement("div"); side.append(amount, document.createElement("br"), action);
+          row.append(info, side); items.append(row);
+        });
+        total.textContent = money(sum); next.disabled = cart.size === 0;
+      };
+      document.querySelectorAll("[data-add]").forEach(button => button.addEventListener("click", () => {
+        const key = button.dataset.add; const input = document.getElementById(catalog[key].qtyId);
+        const quantity = Number(input.value);
+        if (!Number.isInteger(quantity) || quantity < 1 || quantity > 8) { input.setCustomValidity("Elegí entre 1 y 8 entradas."); input.reportValidity(); return; }
+        input.setCustomValidity(""); cart.set(key, Math.min(8, (cart.get(key) || 0) + quantity)); render();
+      }));
+      next.addEventListener("click", () => { checkout.hidden = false; checkout.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); document.getElementById("buyer-name").focus(); });
+      document.getElementById("demo-form").addEventListener("submit", event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        if (!form.reportValidity() || !cart.size) return;
+        result.textContent = "Simulación completada. No se creó una orden, no se emitió una entrada y ningún dato fue enviado o almacenado. Total ilustrativo: " + total.textContent + ".";
+        result.hidden = false;
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
