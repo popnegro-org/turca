@@ -23,7 +23,7 @@
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <header><a class="brand" href="./">QUEEN DISCO<small>DEMO DE EXPERIENCIA DE COMPRA</small></a><a class="back" href="./">← Volver a Queen Disco</a></header>
+  <header><a class="brand" href="../">QUEEN DISCO<small>DEMO DE EXPERIENCIA DE COMPRA</small></a><a class="back" href="../">← Volver a Queen Disco</a></header>
   <main id="contenido">
     <section class="intro"><p class="eyebrow">Mendoza · Experiencia demostrativa</p><h1>Tu próxima<br><em>noche Queen.</em></h1><p>Explorá una simulación del recorrido de compra de entradas: selección, resumen del carrito y datos de comprador.</p></section>
     <aside class="demo-alert" role="note"><strong>VERSIÓN DEMO CLIENTE.</strong> Evento, categorías y precios son ilustrativos y no representan una propuesta comercial vigente. No se realizan cobros, no se generan entradas y no se guardan ni envían datos. No ingreses información personal real.</aside>
@@ -36,7 +36,7 @@
     </div>
     <section class="checkout" id="checkout" hidden aria-labelledby="checkout-title"><p class="eyebrow">03 / Datos de muestra</p><h2 id="checkout-title">Datos del comprador</h2><p class="fine">Usá exclusivamente datos ficticios para recorrer esta pantalla.</p><form id="demo-form" novalidate><div class="form-grid"><div class="field"><label for="buyer-name">Nombre de ejemplo</label><input id="buyer-name" name="name" autocomplete="off" required placeholder="Ej.: Alex Demo"></div><div class="field"><label for="buyer-email">Email de ejemplo</label><input id="buyer-email" name="email" type="email" autocomplete="off" required placeholder="demo@example.com"></div></div><button class="primary" type="submit">Simular confirmación</button></form><div class="result" id="demo-result" role="status" hidden></div></section>
   </main>
-  <footer><a href="./">Queen Disco · Mendoza</a><span>Demo de interfaz · Sin operación comercial</span><a href="../">La Turca · Inicio ↗</a></footer>
+  <footer><a href="../">Queen Disco · Mendoza</a><span>Demo de interfaz · Sin operación comercial</span><a href="../../">La Turca · Inicio ↗</a></footer>
   <script>
     (() => {
       const catalog = {
@@ -73,7 +73,7 @@
         const key = button.dataset.add; const input = document.getElementById(catalog[key].qtyId);
         const quantity = Number(input.value);
         if (!Number.isInteger(quantity) || quantity < 1 || quantity > 8) { input.setCustomValidity("Elegí entre 1 y 8 entradas."); input.reportValidity(); return; }
-        input.setCustomValidity(""); cart.set(key, Math.min(8, (cart.get(key) || 0) + quantity)); render();
+        input.setCustomValidity(""); const current = cart.get(key) || 0;\n        if (current + quantity > 8) { input.setCustomValidity("Máximo 8 entradas por categoría en esta demo."); input.reportValidity(); return; }\n        cart.set(key, current + quantity); render();
       }));
       next.addEventListener("click", () => { checkout.hidden = false; checkout.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); document.getElementById("buyer-name").focus(); });
       document.getElementById("demo-form").addEventListener("submit", event => {
