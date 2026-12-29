@@ -8,9 +8,8 @@ Proyecto estático, sin dependencias de ejecución. Abrir `index.html` o servir 
 
 ## Antes de publicar
 
-- Incorporar retrato y fotografías de escena con autorización de uso y textos alternativos específicos.
-- Verificar citas textuales, fechas, hitos biográficos y referencias de prensa con Ana Laura o fuentes editoriales originales.
-- Agregar enlaces directos a notas periodísticas verificadas.
+- Incorporar retrato y fotografías de escena suministradas por Ana Laura o con autorización verificable del titular de derechos; no se reutilizaron fotografías editoriales de terceros sin licencia. Añadir textos alternativos específicos.
+- Se documentaron datos biográficos y se añadieron enlaces directos a entrevistas y notas originales de Radio U/Unidiversidad, Los Andes, MDZ, Gobierno de Mendoza, Vuelta en U y Señal U. La validación personal final de citas y datos sigue recomendada antes de publicar.
 - Confirmar canales oficiales de contacto y redes.
 - Definir dominio y alojamiento; no se modificó infraestructura ni producción.
 
