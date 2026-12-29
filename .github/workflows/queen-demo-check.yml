@@ -1,0 +1,23 @@
+name: Queen Disco demo checks
+
+on:
+  push:
+    branches:
+      - feat/queen-disco-demo-checkout
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate demo markup and behavior guards
+        run: node scripts/check-queen-demo.mjs
